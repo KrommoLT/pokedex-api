@@ -6,9 +6,9 @@ async function fetchData(){
     const respuesta = await fetch(url);
     const respuestaJson= await respuesta.json();
     for (const pokemon of respuestaJson.results) {
-        const crearLista = document.createElement("li")
-        crearLista.textContent = pokemon.name;
-        lista.appendChild(crearLista);
+        const item = document.createElement("li");
+        item.textContent = pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1,);
+        lista.appendChild(item);
     }
 }
 fetchData()
