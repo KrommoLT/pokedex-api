@@ -7,7 +7,7 @@ async function fetchData() {
     const url = "https://pokeapi.co/api/v2/pokemon?limit=20";
     const respuesta = await fetch(url);
     if (!respuesta.ok) {
-      throw new error(respuesta.status);
+      throw new Error(respuesta.status);
     }
     const respuestaJson = await respuesta.json();
     for (const pokemon of respuestaJson.results) {
