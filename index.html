@@ -5,12 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pokédex</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap");
+    </style>
   </head>
   <body>
-    <h1>Pokédex</h1>
-    <input id="barraBusqueda" type="Busca tu Pokémon" />
-    <p id="estado"></p>
-    <ul id="lista"></ul>
+    <div id="header">
+      <h1></h1>
+      <input id="barraBusqueda" placeholder="Busca tu Pokémon" />
+      <p id="estado"></p>
+    </div>
+    <div id="pokemon-container">
+      <ul id="lista"></ul>
+    </div>
     <script src="app.js"></script>
   </body>
 </html>
