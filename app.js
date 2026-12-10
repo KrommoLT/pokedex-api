@@ -25,7 +25,6 @@ fetchData();
 
 function mostrarPokemon(pokemones) {
   lista.textContent = "";
-
   for (const pokemon of pokemones) {
     const item = document.createElement("li");
     item.textContent =
@@ -42,3 +41,13 @@ function mostrarPokemon(pokemones) {
     item.appendChild(pokemonImg);
   }
 }
+function filtroPokemon(texto) {
+  const pokemonesFiltrados = todosLosPokemones.filter((pokemon) => {
+    return pokemon.name.includes(texto);
+  });
+  mostrarPokemon(pokemonesFiltrados);
+}
+
+inputBusqueda.addEventListener("input", () => {
+  filtroPokemon(inputBusqueda.value.toLowerCase().trim());
+});
