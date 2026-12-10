@@ -1,5 +1,8 @@
 const lista = document.getElementById("lista");
 const pCarga = document.getElementById("estado");
+const inputBusqueda = document.getElementById("barraBusqueda");
+
+let todosLosPokemones = [];
 
 async function fetchData() {
   try {
@@ -10,21 +13,8 @@ async function fetchData() {
       throw new Error(respuesta.status);
     }
     const respuestaJson = await respuesta.json();
-    for (const pokemon of respuestaJson.results) {
-      const item = document.createElement("li");
-      item.textContent =
-        pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
-      lista.appendChild(item);
-      const pokemonUrl = pokemon.url.split("/");
-      const id = pokemonUrl[6];
-      const pokemonImg = document.createElement("img");
-      pokemonImg.src =
-        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" +
-        id +
-        ".png";
-      pokemonImg.alt = pokemon.name;
-      item.appendChild(pokemonImg);
-    }
+    todosLosPokemones = respuestaJson.results;
+    mostrarPokemon(todosLosPokemones);
     pCarga.textContent = "";
   } catch (error) {
     pCarga.textContent = "No se pudieron cargar los Pokémon";
@@ -32,3 +22,23 @@ async function fetchData() {
   }
 }
 fetchData();
+
+function mostrarPokemon(pokemones) {
+  lista.textContent = "";
+
+  for (const pokemon of pokemones) {
+    const item = document.createElement("li");
+    item.textContent =
+      pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
+    lista.appendChild(item);
+    const pokemonUrl = pokemon.url.split("/");
+    const id = pokemonUrl[6];
+    const pokemonImg = document.createElement("img");
+    pokemonImg.src =
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" +
+      id +
+      ".png";
+    pokemonImg.alt = pokemon.name;
+    item.appendChild(pokemonImg);
+  }
+}
