@@ -7,7 +7,7 @@ let todosLosPokemones = [];
 async function fetchData() {
   try {
     pCarga.textContent = "Cargando...";
-    const url = "https://pokeapi.co/api/v2/pokemon?limit=20";
+    const url = "https://pokeapi.co/api/v2/pokemon?limit=151";
     const respuesta = await fetch(url);
     if (!respuesta.ok) {
       throw new Error(respuesta.status);
@@ -46,6 +46,12 @@ function filtroPokemon(texto) {
     return pokemon.name.includes(texto);
   });
   mostrarPokemon(pokemonesFiltrados);
+
+  if (pokemonesFiltrados.length === 0) {
+    pCarga.textContent = "No se encontró ningún Pokémon con ese nombre";
+  } else {
+    pCarga.textContent = "";
+  }
 }
 
 inputBusqueda.addEventListener("input", () => {
