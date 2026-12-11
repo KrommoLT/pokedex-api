@@ -32,6 +32,9 @@ function mostrarPokemon(pokemones) {
     const numeroPokemon = document.createElement("p");
     numeroPokemon.textContent = "#" + id.padStart(3, "0");
 
+    lista.addEventListener("click", () => {
+      return console.log("https://pokeapi.co/api/v2/pokemon/" + id);
+    });
     const nombrePokemon = document.createElement("h2");
     nombrePokemon.textContent =
       pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
@@ -65,3 +68,27 @@ function filtroPokemon(texto) {
 inputBusqueda.addEventListener("input", () => {
   filtroPokemon(inputBusqueda.value.toLowerCase().trim());
 });
+
+async function recibirUrl() {
+  try {
+    const urlInfo = "https://pokeapi.co/api/v2/pokemon/1";
+    const info = await fetch(urlInfo);
+    if (!info.ok) {
+      throw new Error(info.status);
+    }
+    const infoJson = await info.json();
+
+    alturaPokemon = infoJson.height;
+    pesoPokemon = infoJson.weight;
+    tipoPokemon = infoJson.types[0].type.name;
+  } catch (error) {
+    console.error("Error al cargar los datos de los Pokémon:", error);
+  }
+}
+
+recibirUrl();
+
+function mostrarInfoPokemon(pokemones) {
+  for (const pokemon of pokemones) {
+  }
+}
