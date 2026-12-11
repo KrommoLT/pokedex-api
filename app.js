@@ -27,18 +27,26 @@ function mostrarPokemon(pokemones) {
   lista.textContent = "";
   for (const pokemon of pokemones) {
     const item = document.createElement("li");
-    item.textContent =
-      pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
-    lista.appendChild(item);
     const pokemonUrl = pokemon.url.split("/");
     const id = pokemonUrl[6];
+    const numeroPokemon = document.createElement("p");
+    numeroPokemon.textContent = "#" + id.padStart(3, "0");
+
+    const nombrePokemon = document.createElement("h2");
+    nombrePokemon.textContent =
+      pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
+
     const pokemonImg = document.createElement("img");
     pokemonImg.src =
       "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" +
       id +
       ".png";
     pokemonImg.alt = pokemon.name;
+
     item.appendChild(pokemonImg);
+    item.appendChild(nombrePokemon);
+    item.appendChild(numeroPokemon);
+    lista.appendChild(item);
   }
 }
 function filtroPokemon(texto) {
