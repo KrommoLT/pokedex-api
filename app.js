@@ -1,6 +1,7 @@
 const lista = document.getElementById("lista");
 const pCarga = document.getElementById("estado");
 const inputBusqueda = document.getElementById("barraBusqueda");
+const detalle = document.getElementById("detalle");
 
 let todosLosPokemones = [];
 /*-------OBTENER POKEMONES------- */
@@ -27,30 +28,8 @@ fetchData();
 function mostrarPokemon(pokemones) {
   lista.textContent = "";
   for (const pokemon of pokemones) {
-    const item = document.createElement("li");
-    const pokemonUrl = pokemon.url.split("/");
-    const id = pokemonUrl[6];
-    const numeroPokemon = document.createElement("p");
-    numeroPokemon.textContent = "#" + id.padStart(3, "0");
-
-    item.addEventListener("click", () => {
-      obtenerDetalle(pokemon.url);
-    });
-    const nombrePokemon = document.createElement("h2");
-    nombrePokemon.textContent =
-      pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
-
-    const pokemonImg = document.createElement("img");
-    pokemonImg.src =
-      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" +
-      id +
-      ".png";
-    pokemonImg.alt = pokemon.name;
-
-    item.appendChild(pokemonImg);
-    item.appendChild(nombrePokemon);
-    item.appendChild(numeroPokemon);
-    lista.appendChild(item);
+    const tarjeta = crearTarjeta(pokemon);
+    lista.appendChild(tarjeta);
   }
 }
 
@@ -67,7 +46,6 @@ function filtroPokemon(texto) {
     pCarga.textContent = "";
   }
 }
-
 inputBusqueda.addEventListener("input", () => {
   filtroPokemon(inputBusqueda.value.toLowerCase().trim());
 });
@@ -85,6 +63,34 @@ async function obtenerDetalle(url) {
   }
 }
 
+/*----------CREAR TARJETA---------- */
+function crearTarjeta(pokemon) {
+  const item = document.createElement("li");
+  const pokemonUrl = pokemon.url.split("/");
+  const id = pokemonUrl[6];
+  const numeroPokemon = document.createElement("p");
+  numeroPokemon.textContent = "#" + id.padStart(3, "0");
+
+  item.addEventListener("click", () => {
+    obtenerDetalle(pokemon.url);
+  });
+  const nombrePokemon = document.createElement("h2");
+  nombrePokemon.textContent =
+    pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
+
+  const pokemonImg = document.createElement("img");
+  pokemonImg.src =
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" +
+    id +
+    ".png";
+  pokemonImg.alt = pokemon.name;
+  item.appendChild(pokemonImg);
+  item.appendChild(nombrePokemon);
+  item.appendChild(numeroPokemon);
+  return item;
+}
+
 function mostrarInfoPokemon(pokemon) {
+  detalle.textContent = "";
   console.log(pokemon);
 }
