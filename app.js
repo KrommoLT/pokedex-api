@@ -70,13 +70,11 @@ function crearTarjeta(pokemon) {
   const id = pokemonUrl[6];
   const numeroPokemon = document.createElement("p");
   numeroPokemon.textContent = "#" + id.padStart(3, "0");
-
+  const nombrePokemon = document.createElement("h2");
+  nombrePokemon.textContent = capitalizarTexto(pokemon.name);
   item.addEventListener("click", () => {
     obtenerDetalle(pokemon.url);
   });
-  const nombrePokemon = document.createElement("h2");
-  nombrePokemon.textContent =
-    pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
 
   const pokemonImg = document.createElement("img");
   pokemonImg.src =
@@ -88,6 +86,12 @@ function crearTarjeta(pokemon) {
   item.appendChild(nombrePokemon);
   item.appendChild(numeroPokemon);
   return item;
+}
+
+/*---------CAPITALIZAR TEXTO-------- */
+
+function capitalizarTexto(texto) {
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
 function mostrarInfoPokemon(pokemon) {
