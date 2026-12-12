@@ -3,7 +3,7 @@ const pCarga = document.getElementById("estado");
 const inputBusqueda = document.getElementById("barraBusqueda");
 
 let todosLosPokemones = [];
-
+/*-------OBTENER POKEMONES------- */
 async function fetchData() {
   try {
     pCarga.textContent = "Cargando...";
@@ -23,6 +23,7 @@ async function fetchData() {
 }
 fetchData();
 
+/*-----------PINTAR POKEMONES--------- */
 function mostrarPokemon(pokemones) {
   lista.textContent = "";
   for (const pokemon of pokemones) {
@@ -32,8 +33,8 @@ function mostrarPokemon(pokemones) {
     const numeroPokemon = document.createElement("p");
     numeroPokemon.textContent = "#" + id.padStart(3, "0");
 
-    lista.addEventListener("click", () => {
-      return console.log("https://pokeapi.co/api/v2/pokemon/" + id);
+    item.addEventListener("click", () => {
+      obtenerDetalle(pokemon.url);
     });
     const nombrePokemon = document.createElement("h2");
     nombrePokemon.textContent =
@@ -52,6 +53,8 @@ function mostrarPokemon(pokemones) {
     lista.appendChild(item);
   }
 }
+
+/*-----------FILTRO DE POKEMONES----------- */
 function filtroPokemon(texto) {
   const pokemonesFiltrados = todosLosPokemones.filter((pokemon) => {
     return pokemon.name.includes(texto);
@@ -69,26 +72,19 @@ inputBusqueda.addEventListener("input", () => {
   filtroPokemon(inputBusqueda.value.toLowerCase().trim());
 });
 
-async function recibirUrl() {
+async function obtenerDetalle(url) {
   try {
-    const urlInfo = "https://pokeapi.co/api/v2/pokemon/1";
-    const info = await fetch(urlInfo);
+    const info = await fetch(url);
     if (!info.ok) {
       throw new Error(info.status);
     }
     const infoJson = await info.json();
-
-    alturaPokemon = infoJson.height;
-    pesoPokemon = infoJson.weight;
-    tipoPokemon = infoJson.types[0].type.name;
+    mostrarInfoPokemon(infoJson);
   } catch (error) {
     console.error("Error al cargar los datos de los Pokémon:", error);
   }
 }
 
-recibirUrl();
-
-function mostrarInfoPokemon(pokemones) {
-  for (const pokemon of pokemones) {
-  }
+function mostrarInfoPokemon(pokemon) {
+  console.log(pokemon);
 }
