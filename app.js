@@ -50,8 +50,11 @@ inputBusqueda.addEventListener("input", () => {
   filtroPokemon(inputBusqueda.value.toLowerCase().trim());
 });
 
+/*-------OBTENER DETALLE ------------ */
+
 async function obtenerDetalle(url) {
   try {
+    detalle.textContent = "Cargando...";
     const info = await fetch(url);
     if (!info.ok) {
       throw new Error(info.status);
@@ -60,10 +63,12 @@ async function obtenerDetalle(url) {
     mostrarInfoPokemon(infoJson);
   } catch (error) {
     console.error("Error al cargar los datos de los Pokémon:", error);
+    detalle.textContent = "No se pueden cargar los datos de este pokémon";
   }
 }
 
 /*----------CREAR TARJETA---------- */
+
 function crearTarjeta(pokemon) {
   const item = document.createElement("li");
   const pokemonUrl = pokemon.url.split("/");
