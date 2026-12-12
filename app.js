@@ -5,6 +5,7 @@ const detalle = document.getElementById("detalle");
 
 let todosLosPokemones = [];
 /*-------OBTENER POKEMONES------- */
+
 async function fetchData() {
   try {
     pCarga.textContent = "Cargando...";
@@ -87,9 +88,13 @@ function crearTarjeta(pokemon) {
     id +
     ".png";
   pokemonImg.alt = pokemon.name;
+  const infoPokemon = document.createElement("div");
+  infoPokemon.classList.add("infoPokemon");
   item.appendChild(pokemonImg);
-  item.appendChild(nombrePokemon);
-  item.appendChild(numeroPokemon);
+  infoPokemon.appendChild(numeroPokemon);
+  infoPokemon.appendChild(nombrePokemon);
+  item.appendChild(infoPokemon);
+
   return item;
 }
 
