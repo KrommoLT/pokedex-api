@@ -94,7 +94,33 @@ function capitalizarTexto(texto) {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
+/*-------------MOSTRAR INFO POKEMON------------- */
 function mostrarInfoPokemon(pokemon) {
   detalle.textContent = "";
-  console.log(pokemon);
+  const titulo = document.createElement("h2");
+  const altura = document.createElement("p");
+  const peso = document.createElement("p");
+  const nombrePokemon = capitalizarTexto(pokemon.name);
+  titulo.textContent = nombrePokemon;
+  const imagenPokemon = document.createElement("img");
+  imagenPokemon.src =
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" +
+    pokemon.id +
+    ".png";
+  imagenPokemon.alt = nombrePokemon;
+
+  const pesoPokemon = pokemon.weight / 10 + " kg";
+  const alturaPokemon = pokemon.height / 10 + " m";
+  altura.textContent = alturaPokemon;
+  peso.textContent = pesoPokemon;
+
+  detalle.appendChild(titulo);
+  detalle.appendChild(imagenPokemon);
+  for (const tipo of pokemon.types) {
+    const tipoPokemon = document.createElement("span");
+    tipoPokemon.textContent = capitalizarTexto(tipo.type.name);
+    detalle.appendChild(tipoPokemon);
+  }
+  detalle.appendChild(peso);
+  detalle.appendChild(altura);
 }
