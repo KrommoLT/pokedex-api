@@ -59,6 +59,7 @@
   flex-direction: column;
   justify-content: center;
   height: 9rem;
+  box-shadow: 2px -1px 16px 1px rgba(194, 40, 251, 0.5);
 }
 .infoPokemon {
   background-color: #676767;
@@ -103,6 +104,7 @@
   margin: auto;
   background-color: #fc7cff;
   border-radius: 20px;
+  box-shadow: 2px -1px 16px 1px rgba(194, 40, 251, 0.5);
 }
 #detalle img {
   max-width: 220px;
@@ -118,7 +120,8 @@
 }
 .numeroNombre h2 {
   border-radius: 20px;
-  padding: 3px 15px;
+  padding: 5px 15px;
+  font-size: 1.6rem;
   background-color: #676767;
   color: #e5e5e5;
 }
@@ -141,6 +144,7 @@
   border-radius: 20px;
   background-color: #676767;
   color: #e5e5e5;
+  text-shadow: 2px 2px 2px #333333;
 }
 
 .tiposPokemon {
