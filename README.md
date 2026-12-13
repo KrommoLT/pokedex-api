@@ -4,7 +4,8 @@ A web app that uses the [PokéAPI](https://pokeapi.co/) to display the first 151
 
 **Live demo:** [pokedapi.netlify.app](https://pokedapi.netlify.app/)
 
-![Pokédex on mobile](screenshots/pokedex-mobile.png)
+![Pokédex on mobile](screenshots/mobileView.gif)
+![Pokédex on window](screenshots/windowsView.png)
 
 ## Features
 
