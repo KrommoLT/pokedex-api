@@ -40,12 +40,13 @@
 /*--------BODY-------------*/
 #pokemon-container {
   padding: 20px;
-  margin: 0 40px;
-  width: 90%;
+  margin: 0 auto;
+  max-width: 90%;
 }
 
 #lista {
   margin: 20px;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   grid-auto-rows: minmax(50px, auto);
@@ -55,18 +56,18 @@
   background-color: #fc7cff;
   border-radius: 10px;
   padding: 10px;
-  margin-bottom: 15px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   height: 9rem;
   box-shadow: 2px -1px 16px 1px rgba(194, 40, 251, 0.5);
+  transition: 0.4s;
 }
 #lista li:hover {
   background-color: purple;
   cursor: pointer;
-  height: 9.5rem;
-  width: 10rem;
+
+  transform: translateY(-0.8rem);
 }
 .infoPokemon {
   background-color: #676767;
@@ -88,11 +89,11 @@
 #lista img {
   align-self: center;
   margin-top: -50px;
-  width: 150px;
+  width: 100px;
   height: 150px;
   max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(10px);
+  filter: drop-shadow(0 0 0.75rem crimson);
 }
 
 /*-------TARJETA DETALLE----------*/
@@ -122,7 +123,7 @@
   justify-content: space-between;
   text-align: center;
   align-items: center;
-  gap: 50px;
+  gap: 20px;
   text-shadow: 2px 2px 2px #333333;
 }
 .numeroNombre h2 {
@@ -151,7 +152,6 @@
   border-radius: 20px;
   background-color: #676767;
   color: #e5e5e5;
-  text-shadow: 2px 2px 2px #333333;
 }
 
 .tiposPokemon {
@@ -161,11 +161,10 @@
   gap: 10px;
 }
 .tiposPokemon span {
-  text-shadow: 2px 2px 2px #333333;
   padding: 10px;
   border-radius: 20px;
   font-size: 1.6rem;
-  color: #e5e5e5;
+  color: #222222;
 }
 .tipo-fire {
   background-color: #fca600;
@@ -191,7 +190,7 @@
 .tipo-ground {
   background-color: #d29463;
 }
-.tipo-fight {
+.tipo-fighting {
   background-color: #e74347;
 }
 .tipo-electric {
@@ -222,7 +221,11 @@
   background-color: #6cbde4;
 }
 
-@media (min-width: 100px) and (max-width: 768px) {
+@media (max-width: 768px) {
+  * {
+    margin: 0;
+    padding: 0;
+  }
   #header h1 {
     width: 250px;
     height: 95px;
@@ -232,18 +235,30 @@
     width: 100%;
   }
   #pokemon-container {
-    margin: 0px;
+    margin: auto;
     width: 100%;
-    font-size: 0.6rem;
+    font-size: 0.75rem;
   }
   #lista {
     margin: 0;
   }
   #lista h2 {
-    font-size: 0.6rem;
+    font-size: 0.75rem;
+  }
+  .infoPokemon {
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    font-size: 0.75rem;
   }
 }
-@media (min-width: 100px) and (max-width: 426px) {
+@media (max-width: 426px) {
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+
   #lista {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
@@ -251,5 +266,8 @@
   }
   #lista li {
     height: 80px;
+  }
+  #lista img {
+    width: 60px;
   }
 }

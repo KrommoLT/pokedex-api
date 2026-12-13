@@ -9,7 +9,7 @@ let todosLosPokemones = [];
 async function fetchData() {
   try {
     pCarga.textContent = "Cargando...";
-    const url = "https://pokeapi.co/api/v2/pokemon?limit=151";
+    const url = "https://pokeapi.co/api/v2/pokemon?limit=300";
     const respuesta = await fetch(url);
     if (!respuesta.ok) {
       throw new Error(respuesta.status);
@@ -84,10 +84,11 @@ function crearTarjeta(pokemon) {
 
   const pokemonImg = document.createElement("img");
   pokemonImg.src =
-    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/" +
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/" +
     id +
     ".png";
   pokemonImg.alt = pokemon.name;
+  pokemonImg.loading = "lazy";
   const infoPokemon = document.createElement("div");
   infoPokemon.classList.add("infoPokemon");
 
@@ -151,4 +152,5 @@ function mostrarInfoPokemon(pokemon) {
   pesoAltura.appendChild(peso);
   pesoAltura.appendChild(altura);
   detalle.appendChild(pesoAltura);
+  detalle.scrollIntoView({ behavior: "smooth" });
 }
