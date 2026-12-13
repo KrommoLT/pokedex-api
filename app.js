@@ -90,6 +90,7 @@ function crearTarjeta(pokemon) {
   pokemonImg.alt = pokemon.name;
   const infoPokemon = document.createElement("div");
   infoPokemon.classList.add("infoPokemon");
+
   item.appendChild(pokemonImg);
   infoPokemon.appendChild(numeroPokemon);
   infoPokemon.appendChild(nombrePokemon);
@@ -110,6 +111,9 @@ function mostrarInfoPokemon(pokemon) {
   const titulo = document.createElement("h2");
   const altura = document.createElement("p");
   const peso = document.createElement("p");
+  const numeroPokemon = document.createElement("p");
+  const id = pokemon.id.toString();
+  numeroPokemon.textContent = "#" + id.padStart(3, "0");
   const nombrePokemon = capitalizarTexto(pokemon.name);
   titulo.textContent = nombrePokemon;
   const imagenPokemon = document.createElement("img");
@@ -119,18 +123,32 @@ function mostrarInfoPokemon(pokemon) {
     ".png";
   imagenPokemon.alt = nombrePokemon;
 
+  const tipos = document.createElement("div");
+  tipos.classList.add("tiposPokemon");
+
   const pesoPokemon = pokemon.weight / 10 + " kg";
   const alturaPokemon = pokemon.height / 10 + " m";
   altura.textContent = alturaPokemon;
   peso.textContent = pesoPokemon;
 
-  detalle.appendChild(titulo);
+  const numeroNombre = document.createElement("div");
+  numeroNombre.classList.add("numeroNombre");
+
+  numeroNombre.appendChild(numeroPokemon);
+  numeroNombre.appendChild(titulo);
+  detalle.appendChild(numeroNombre);
   detalle.appendChild(imagenPokemon);
   for (const tipo of pokemon.types) {
     const tipoPokemon = document.createElement("span");
     tipoPokemon.textContent = capitalizarTexto(tipo.type.name);
-    detalle.appendChild(tipoPokemon);
+    tipoPokemon.classList.add("tipo-" + tipo.type.name);
+    tipos.appendChild(tipoPokemon);
   }
-  detalle.appendChild(peso);
-  detalle.appendChild(altura);
+  const pesoAltura = document.createElement("div");
+  pesoAltura.classList.add("pesoAltura");
+
+  detalle.appendChild(tipos);
+  pesoAltura.appendChild(peso);
+  pesoAltura.appendChild(altura);
+  detalle.appendChild(pesoAltura);
 }
