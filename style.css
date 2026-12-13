@@ -245,9 +245,11 @@
 }
 @media (min-width: 100px) and (max-width: 426px) {
   #lista {
-    margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    grid-auto-rows: minmax(50px, auto);
+    grid-auto-rows: minmax(30px, auto);
+  }
+  #lista li {
+    height: 80px;
   }
 }
